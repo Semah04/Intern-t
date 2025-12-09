@@ -1,0 +1,74 @@
+# Node modules
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+dist/
+target/
+*.class
+out-tsc/
+bazel-out/
+
+# Angular
+/.angular/cache
+.sass-cache/
+/connect.lock
+coverage/
+libpeerconnection.log
+testem.log
+typings/
+
+# Maven
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# IDEs and editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.iws
+*.iml
+*.ipr
+.sts4-cache
+.apt_generated
+.factorypath
+.springBeans
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.local
+
+# Uploads (optional - you may want to keep some uploads)
+# Uncomment if you want to ignore uploads
+# uploads/
+
+# Temporary files
+tmp/
+*.tmp
+
