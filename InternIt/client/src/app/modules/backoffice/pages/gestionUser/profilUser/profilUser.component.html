@@ -1,0 +1,59 @@
+<app-backheader></app-backheader>
+<app-Sidebar></app-Sidebar>
+
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item" routerLink="/backoffice/users">Users</li>
+        <li class="breadcrumb-item active">User Profile</li>
+      </ol>
+    </nav>
+  </div><!-- End Page Title -->
+
+  <div class="w-full  bg-slate-100 h-full border-2 border-gray-400 rounded-lg shadow p-2">
+    <div class="text-center mb-6">
+      <h1 class="text-3xl font-semibold">{{ currentUser.nom }} {{ currentUser.prenom }}</h1>
+      <p class="text-sm">{{ currentUser.email }}</p>
+    </div>
+    <div class="flex justify-center mb-6">
+      <img [src]="userImage" alt="Profil" class="w-32 h-32 rounded-full">
+    </div>
+    <div class="text-sm text-gray-700">
+      <p><span class="font-semibold">Date de naissance:</span> {{ currentUser.dateNaissance | date: 'dd-MMM-yyyy' }}</p>
+      <p><span class="font-semibold">Identifiant:</span> {{ currentUser.identifiant }}</p>      
+      <p><span class="font-semibold">CIN:</span> {{ currentUser.cin }}</p>
+      <p><span class="font-semibold">Téléphone:</span> {{ currentUser.tel }}</p>
+    </div>
+    <form class="mt-6" (submit)="onConfirm()">
+      <input type="file" (change)="onFileSelected($event)" accept="image/*" class="hidden">
+      <label class="block text-center cursor-pointer text-black-500 hover:text-black-700">
+        Click Here to change your profile picture
+        <input type="file" (change)="onFileSelected($event)" accept="image/*" class="hidden">
+      </label>
+      <button type="submit"
+        class="block w-full mt-2 bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded">
+        Aprove Changes
+      </button>
+    </form>
+    <div class="mt-4">
+      <a [routerLink]="['/backoffice/infouser']"
+        class="block text-center text-gray-500 hover:text-gray-700 font-semibold">Update your profile info</a>
+    </div>
+    &nbsp;
+    &nbsp;
+    <div class="mt-4">
+      <a [routerLink]="['/backoffice/password']"
+        class="block text-center text-gray-500 hover:text-gray-700 font-semibold">Update your password</a>
+    </div>
+  </div>
+
+          
+
+        
+
+  
+</main>
+
+<app-backfooter></app-backfooter>

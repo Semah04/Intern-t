@@ -1,0 +1,74 @@
+<main id="main" class="main">
+  <div mat-dialog-title class="cc">
+    <h1>Offre Form</h1>
+    <hr />
+  </div>
+  <form [formGroup]="pubForm" (ngSubmit)="onFormSubmit()">
+    <div mat-dialog-content class="content custom-dialog-content">
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Titre Publication</mat-label>
+          <input matInput type="text" formControlName="titrePublication" placeholder="Enter Titre Publication" />
+          <mat-error *ngIf="pubForm.get('titrePublication')?.hasError('required')">Titre Publication is required</mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Description Publication</mat-label>
+          <input matInput type="text" formControlName="descriptionPublication" placeholder="Enter Description Publication" />
+          <mat-error *ngIf="pubForm.get('descriptionPublication')?.hasError('required')">Description Publication is required</mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre de Places</mat-label>
+          <input matInput type="number" formControlName="nbrPlace" placeholder="Enter Nombre de Places" />
+          <mat-error *ngIf="pubForm.get('nbrPlace')?.hasError('required')">Nombre de Places is required</mat-error>
+          <mat-error *ngIf="pubForm.get('nbrPlace')?.hasError('min')">Nombre de Places must be at least 1</mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Date fin</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="Datefin" placeholder="Enter Datefin de la Publication" />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="pubForm.get('Datefin')?.hasError('required')">Datefin de la Publication is required</mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status" placeholder="Select Status">
+            <mat-option *ngFor="let option of statusOptions" [value]="option">
+              {{ option }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="pubForm.get('status')?.hasError('required')">Status is required</mat-error>
+        </mat-form-field>
+      </div>
+      <!-- Nouveaux attributs -->
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Entreprise</mat-label>
+          <input matInput type="text" formControlName="entreprise" placeholder="Enter Entreprise" />
+          <mat-error *ngIf="pubForm.get('entreprise')?.hasError('required')">Entreprise is required</mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Type d'Offre</mat-label>
+          <input matInput type="text" formControlName="typeoffre" placeholder="Enter Type d'Offre" />
+          <mat-error *ngIf="pubForm.get('typeoffre')?.hasError('required')">Type d'Offre is required</mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <hr />
+    <div mat-dialog-actions class="action">
+      <button mat-raised-button type="button" [mat-dialog-close]="false">
+        Cancel
+      </button>
+      <button mat-raised-button color="primary" type="submit">Save</button>
+    </div>
+  </form>
+</main>

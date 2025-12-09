@@ -1,0 +1,90 @@
+<form [formGroup]="postForm"  class="bg-white rounded-md  mt-3" style="border: 1px solid #e9e8e5;">
+  <div class="flex items-start justify-between py-2 px-4">
+    <div class="flex items-center">
+      <img class="h-12 w-12 rounded-full" src="assets/images/shared/semah.jpg" alt="User image">
+
+      <div class="flex flex-col ml-2">
+        <!--<p>{{post.titrePost}}</p>-->
+        <p>{{post?.user?.prenom }} {{post?.user?.nom}}</p>
+        <span class="text-neutral-500 text-sm relative bottom-1">{{post.displayDate}}</span>
+        <span class="text-neutral-500 text-sm relative bottom-2"></span>
+      </div>
+    </div>
+    <button class="text-neutral-500">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24" fill="currentColor"
+        class="mercado-match" width="24" height="24" focusable="false">
+        <path d="M14 12a2 2 0 11-2-2 2 2 0 012 2zM4 10a2 2 0 102 2 2 2 0 00-2-2zm16 0a2 2 0 102 2 2 2 0 00-2-2z">
+        </path>
+      </svg>
+    </button>
+  </div>
+  <div class="py-2 px-5">
+    <p>{{post.descriptionPost}}</p>
+  </div>
+
+  <div class="flex items-center justify-between py-2 px-4 text-neutral-500">
+    <div class="flex">
+      <div class="flex items-center">
+        <img class="h-4 w-4" src="https://static.licdn.com/sc/h/8ekq8gho1ruaf8i7f86vd1ftt" alt="Like icon">
+       
+        <img class="h-4 w-4 relative right-2" src="https://static.licdn.com/sc/h/cpho5fghnpme8epox8rdcds22"
+          alt="Love icon">
+        <img class="h-4 w-4 relative right-4" src="https://static.licdn.com/sc/h/3wqhxqtk2l554o70ur3kessf1"
+          alt="Support icon">
+      </div>
+      <span class="text-sm -ml-3">{{nbReacts}}</span>
+    </div>
+    
+
+  </div>
+
+  <div class=" text-neutral-500 py-2 mx-4 flex justify-between" style="border-top: 1px solid #EFEFEF;">
+    <button >
+      <div class="flex items-center justify-center flex-grow hover:bg-zinc-100 py-3 px-4">
+        <mat-card-actions>
+          like  <mat-icon mat-button [matMenuTriggerFor]="menu" svgIcon="{{typeReact}}"></mat-icon> 
+          <mat-menu #menu="matMenu"   >
+            <img src="assets/svg/like.svg" alt="My SVG Icon" (click)="toggleReact('Like',post.idPost,1)" class="hover-image">
+            <img src="assets/svg/love.svg" alt="My SVG Icon" (click)="toggleReact('Love',post.idPost,1)" class="hover-image">
+            <img src="assets/svg/haha.svg" alt="My SVG Icon" (click)="toggleReact('Haha',post.idPost,1)" class="hover-image">
+            <img src="assets/svg/wow.svg" alt="My SVG Icon"  (click)="toggleReact('Wow',post.idPost,1)" class="hover-image">
+            <img src="assets/svg/sad.svg" alt="My SVG Icon" (click)="toggleReact('Sad',post.idPost,1)" class="hover-image">
+            <img src="assets/svg/angry.svg" alt="My SVG Icon" (click)="toggleReact('Angry',post.idPost,1)" class="hover-image">
+          </mat-menu>
+       
+        </mat-card-actions>
+      </div>
+    </button>
+    <button (click)="onCommentButtonClick()" class="flex items-center justify-center flex-grow hover:bg-zinc-100 py-3 px-4">
+      <img src="/assets/images/home/comment.svg" alt="Like button">
+      <span class="ml-1 hidden md:block">Comment</span>
+    </button>
+    <button class="flex items-center justify-center flex-grow hover:bg-zinc-100 py-3 px-4">
+
+      <span class="ml-1 hidden md:block">Repost</span>
+    </button>
+    <button class="flex items-center justify-center flex-grow hover:bg-zinc-100 py-3 px-4">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-supported-dps="24x24" fill="currentColor"
+        class="mercado-match" width="24" height="24" focusable="false">
+        <path d="M21 3L0 10l7.66 4.26L16 8l-6.26 8.34L14 24l7-21z"></path>
+      </svg>
+      <span class="ml-1 hidden md:block">Send</span>
+    </button>
+  </div>
+
+  <div *ngFor="let commentaire of post.commentaires" class="flex flex-col py-2 px-4">
+    <h6 style="margin-left: 1rem;font-family: monospace;">{{commentaire.nom}}:</h6>
+  <div  class="ml-2 py-3 px-4 rounded-full text-left text-[#666666] font-medium w-full" style="background:#e9e8e5;">{{commentaire.contenuCommentaire}}</div>
+</div>
+  <div class="flex items-start justify-between py-2 px-4">
+    <div class="flex items-center w-full"> <!-- Ajout de la classe w-full -->
+      <img _ngcontent-ysi-c76="" alt="your Profil" class="w-14 h-14 p-1 rounded-full shadow-lg md-hidden" src="/assets/images/avatar.png">
+      <div class="flex flex-col ml-2 flex-grow"> <!-- Utilisation de flex-grow -->
+        <input (keypress)="onInputKeyPress($event, post)" formControlName="comment" #commentInput placeholder="Ajouter un commentaire..." class="ml-2 py-3 px-4 rounded-full text-left text-[#666666] font-medium hover:bg-[#e9e8e5] w-full" style="border: 1px solid #b2b2b2;"/> <!-- Ajout de la classe w-full -->
+      </div>
+    </div>
+  </div>
+  
+</form>
+  
+  

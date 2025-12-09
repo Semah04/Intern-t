@@ -1,0 +1,48 @@
+<div class="w-full">
+    <app-navbar/>
+    <div class="pt-16">
+    <div class="flex space-x-2 p-4 md:mx-56 mx-10">
+        <app-sidebar></app-sidebar>
+            <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+  
+              <div class="container mx-auto py-8" style="display: flex; flex-direction: column; gap: 20px">
+                <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Claim details</h1>
+    
+                  <div  style="padding-top: 40px;" class="">
+  
+                    <button routerLink="/frontoffice/reclamation" style="text-decoration: underline;">< Back</button>
+
+                    <div style="display: flex; flex-direction: column; gap: 5px;" *ngIf="reclamation">
+                        <div style="color: rgb(107, 107, 107); font-style: italic; font-size: small; margin-top: 10px;">Posted {{reclamation.dateReclamation}}</div>
+                        <div style="display: flex; flex-direction: row; gap: 10px; padding-bottom: 5px;">Tag: <div style="color: white; background-color: blueviolet; border-radius: 5px; padding-left: 10px; padding-right: 10px;">#{{reclamation.tag}}</div></div>
+                        <div style="color: rgb(68, 68, 68); font-weight: bold; font-size: x-large;">{{reclamation.titreReclamation}}</div>
+                        <div style="color: rgb(68, 68, 68);">{{reclamation.contenuReclamation}}</div>
+                        <!-- <div style="">{{reclamation.attachement}}</div> -->
+                        <img *ngIf="reclamation.attachment" [src]="getAttachmentUrl(reclamation.attachment)" alt="Reclamation Image" style="max-width: 100%; margin-top: 10px;">
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; margin-top: 20px;" *ngIf="reclamation.reponse">
+                        <div>Answer</div>
+                        <p>{{ reclamation.reponse.contenuReponse }}</p>
+                    </div>
+
+                    <a [routerLink]="['/frontoffice/reclamation/update', reclamation.idReclamation]" style="text-decoration: none;">
+                      <button [disabled]="reclamation.reponse !== null" 
+                              [style.background-color]="reclamation.reponse !== null ? '#cccccc' : '#4CAF50'" 
+                              style="background-color: #4CAF50; color: white; border: none; padding: 8px 16px; text-align: center; text-decoration: none; display: inline-block; font-size: 16px; margin: 4px 2px; cursor: pointer; border-radius: 4px;">Update</button>
+                    </a>
+
+                    <button style="background-color: #f44336; color: white; border: none; padding: 8px 16px; text-align: center; text-decoration: none; display: inline-block; font-size: 16px; margin: 4px 2px; cursor: pointer; border-radius: 4px;" (click)="confirmDelete(reclamation.idReclamation)">Delete</button>
+
+                                        
+                  </div>              
+              
+  
+              </div>
+              
+              
+             </div>
+        <app-sidebarRight></app-sidebarRight>
+    </div>
+    </div>
+  </div>

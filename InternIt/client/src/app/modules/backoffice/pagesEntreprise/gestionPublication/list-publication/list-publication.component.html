@@ -1,0 +1,121 @@
+<app-header></app-header>
+<app-sidebarEnreprise></app-sidebarEnreprise>
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Liste des Offres</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">Accueil</a></li>
+        <li class="breadcrumb-item">Gestion des Offres</li>
+        <li class="breadcrumb-item active">Liste des Offres</li>
+      </ol>
+    </nav>
+  </div>
+  <!-- End Page Title -->
+  <br />
+  <section class="section">
+    <div class="section__content section__content--p30">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12">
+            <!-- DATA TABLE -->
+
+            <div class="table-data__tool">
+              <div class="table-data__tool-left">
+                <input
+                  type="search"
+                  placeholder="Rechercher"
+                  style="
+                    border: 3px solid rgb(177, 172, 172);
+                    border-radius: 10px;
+                  "
+                  [(ngModel)]="searchQuery"
+                  (input)="loadPubs()"
+                />
+                <button
+                  style="
+                    color: white;
+                    background-color: #4154f1;
+                    padding: 3px 3px;
+                    border-radius: 3px;
+                    margin-left: 0.8rem;
+                  "
+                  (click)="loadPubs()"
+                >
+                  Rechercher
+                </button>
+              </div>
+              <div class="table-data__tool-right">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  (click)="openAddEditPublicationForm()"
+                >
+                  <i class="zmdi zmdi-plus"></i>Ajouter une Offres
+                </button>
+                <div class="rs-select2--dark rs-select2--sm rs-select2--dark2">
+                  <select class="js-select2" name="type">
+                    <option selected="selected">Exporter</option>
+                    <option value="">Option 1</option>
+                    <option value="">Option 2</option>
+                  </select>
+                  <div class="dropDownSelect2"></div>
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive table-responsive-data2">
+              <table class="table table-data2">
+                <thead>
+                  <tr>
+                    <th>Titre Offre</th>
+                    <th>Nombre de Places</th>
+                    <th>Date fin</th>
+                    <th>Status</th>
+                    <th>Date de Création</th>
+                    <th>Entreprise</th>
+                    <th>Type d'Offre</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let publication of list">
+                    <td>{{ publication.titrePublication }}</td>
+                    <td>{{ publication.nbrPlace }}</td>
+                    <td>{{ publication.Datefin | date: 'dd/MM/yyyy' }}</td>
+                    <td>{{ publication.status }}</td>
+                    <td>{{ publication.datecreation | date: 'dd/MM/yyyy' }}</td>
+                    <td>{{ publication.entreprise }}</td>
+                    <td>{{ publication.typeoffre }}</td>
+                    <td>
+                      <div class="table-data-feature">
+                        <button
+                          class="item"
+                          data-toggle="tooltip"
+                          data-placement="top"
+                          title="Modifier"
+                          (click)="openUpdate(publication)"
+                        >
+                          <i class="bx bx-edit-alt"></i>
+                        </button>
+                        <button
+                          class="item"
+                          data-toggle="tooltip"
+                          data-placement="top"
+                          title="Supprimer"
+                          (click)="onDelete(publication.idPublication)"
+                        >
+                          <i class="bi bi-archive-fill"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- END DATA TABLE -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,86 @@
+<div class="w-full">
+    <app-navbar/>
+    <div class="pt-16">
+    <div class="flex space-x-2 p-4 md:mx-56 mx-10">
+        <app-sidebar></app-sidebar>
+            <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+                         
+  
+  
+              <div class="container mx-auto py-8">
+                <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Create new complaint</h1>
+  
+                <button routerLink="/frontoffice/reclamation" style="text-decoration: underline;">< Back</button>
+
+                <form [formGroup]="addRecForm" (ngSubmit)="onSubmit()">
+
+                    <div style="display: flex; flex-direction: column; gap: 10px;" class="form-group">
+                        
+                        <div>
+                            <label for="tag">Tag:</label>
+                            <select style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" formControlName="tag" id="tag">
+                              <option value="Website">Website</option>
+                              <option value="Administration">Administration</option>
+                              <option value="EncadrantEsprit">EncadrantEsprit</option>
+                              <option value="EncadrantEntreprise">EncadrantEntreprise</option>
+                              <option value="Rapport">Rapport</option>
+                              <option value="Colleague">Colleague</option>
+                            </select>
+                            <!-- FORM CONTROLS -->
+                            <div *ngIf="addRecForm.controls['tag'].errors && addRecForm.get('tag')?.touched">
+                                <div *ngIf="addRecForm.controls['tag'].hasError('required')" style="color: brown; font-style: italic;">
+                                    tag required
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <input style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" type="text" formControlName="titreReclamation" class="form-control" placeholder="title">
+                        <!-- FORM CONTROLS -->
+                        <div *ngIf="addRecForm.controls['titreReclamation'].errors && addRecForm.get('titreReclamation')?.touched">
+                            <div *ngIf="addRecForm.controls['titreReclamation'].hasError('required')" style="color: brown; font-style: italic;">
+                                title required
+                            </div>
+                            <div *ngIf="addRecForm.controls['titreReclamation'].hasError('minlength')" style="color: brown; font-style: italic;">
+                                minimum length is 3 caracters
+                            </div>
+                        </div>
+
+                        <input style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" type="text" formControlName="contenuReclamation" class="form-control" placeholder="content">
+                        <!-- FORM CONTROLS -->
+                        <div *ngIf="addRecForm.controls['contenuReclamation'].errors && addRecForm.get('contenuReclamation')?.touched">
+                            <div *ngIf="addRecForm.controls['contenuReclamation'].hasError('required')" style="color: brown; font-style: italic;">
+                                content field required
+                            </div>
+                            <div *ngIf="addRecForm.controls['contenuReclamation'].hasError('minlength')" style="color: brown; font-style: italic;">
+                                minimum length is 3 caracters
+                            </div>
+                        </div>
+
+                        <!-- <input style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" type="hidden" formControlName="attachement" class="form-control" placeholder="attachement"> -->
+                        <div>
+                            <label>Attach a screenshot:</label>
+                            <input type="file" (change)="onFileChange($event)">
+                        </div>
+
+                        <input type="hidden" formControlName="dateReclamation">
+                    </div>
+
+                    <div style="display: flex; flex-direction: row;">
+                        <button type="submit" (click)="reset()" class="btn btn-warning" style="background-color: rgba(228, 228, 228, 0.667); border-radius: 10px; padding: 10px; color: rgb(24, 24, 24); margin: 10px;">Cancel</button>
+                        <button type="submit" [disabled]="addRecForm.invalid" class="btn btn-success" style="background-color: brown; border-radius: 10px; padding: 10px; color: aliceblue; margin: 10px; width: 100%;">Create</button>    
+                    </div>
+
+                </form>
+  
+              </div>
+              
+  
+  
+  
+  
+  
+             </div>
+        <app-sidebarRight></app-sidebarRight>
+    </div>
+    </div>
+  </div>

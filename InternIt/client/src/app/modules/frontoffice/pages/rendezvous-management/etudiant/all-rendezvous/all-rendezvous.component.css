@@ -1,0 +1,109 @@
+.rendezvous-card {
+  background-color: #f9f9f9; /* Light grey background color */
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.rendezvous-card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.profile-img {
+  border-radius: 50%;
+  width: 50px;
+  margin-right: 10px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-weight: bold;
+}
+
+.details {
+  border-top: 1px solid #ccc;
+  padding-top: 10px;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.description {
+  margin-bottom: 10px;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.info-item span {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.details-btn {
+  background-color: #8b4caf;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.details-btn:hover {
+  background-color: #6f3f7f;
+}
+
+
+
+
+/* TABS */
+.custom-tabs {
+  background-color: #f9f9f9; /* Light grey background color */
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.custom-tabs mat-tab-header {
+  background-color: #cfcece !important; /* Grey background color for the tab header */
+}
+
+.custom-tabs mat-tab-label {
+  color: black; /* Text color of the tab labels */
+}
+
+.custom-tabs mat-tab-label:focus {
+  outline: none; /* Remove focus outline */
+}
+
+.custom-tabs mat-tab-label-active {
+  background-color: #c0c0c0; /* Darker shade of grey for the active tab */
+}

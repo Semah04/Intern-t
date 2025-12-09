@@ -1,0 +1,51 @@
+<div class="w-full">
+  <app-navbar></app-navbar>
+  <div class="pt-16">
+    <div class="flex space-x-2 p-4 md:mx-56 mx-10">
+      <app-sidebar></app-sidebar>
+
+      
+      <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+      
+        <div class="bg-gray-200 min-h-screen py-8">
+      
+          <div class="container mx-auto">
+            <div class="flex justify-center">
+              <a href="/frontoffice/journal/add" class="inline-flex items-center px-4 py-2 text-sm font-medium text-center
+               text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 
+               focus:outline-none focus:ring-red-300">Ajouter une nouvelle tache</a>
+            </div>
+           
+            <br>
+            <button class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 mr-4" (click)="generatePDF()"> Telecharger journal</button>
+               
+            <div class="container mx-auto">
+              <table class="table datatable border border-gray-200">
+                <thead>
+                  <tr>
+                    <th class="py-2 px-4 bg-gray-200 border-b">Date</th>
+                    <th class="py-2 px-4 bg-gray-200 border-b">Tâche</th>
+                    <th class="py-2 px-4 bg-gray-200 border-b">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let journal of alljournal">
+                    <td class="py-2 px-4 border-b">{{ journal.dateJournal | date:'dd MMMM yyyy'}}</td>
+                    <td class="py-2 px-4 border-b" [innerHTML]="journal.tache"></td>
+                    <td class="py-2 px-4 border-b">
+                      <button class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300 mr-4" (click)="confirmDelete(journal.idJournal)">Supprimer</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+
+      <app-sidebarRight></app-sidebarRight>
+    </div>
+  </div>
+</div>

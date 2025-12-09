@@ -1,0 +1,121 @@
+<div class="w-full">
+    <app-navbar/>
+    <div class="pt-16">
+    <div class="flex space-x-2 p-4 md:mx-56 mx-10">
+        <app-sidebar></app-sidebar>
+
+        <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+            
+            <div class="container mx-auto py-8" style="display: flex; flex-direction: column; gap: 20px">
+                <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Rendez-vous</h1>
+
+                <div style="display: flex; flex-direction: row;">
+                    <button routerLink="/frontoffice/rendezvous/add" style="background-color: brown; border-radius: 10px; padding: 10px; color: aliceblue; margin: 10px; width: 100%;">Create a new rendez-vous</button>
+                </div>
+
+                <mat-tab-group class="custom-tabs">
+
+                    <mat-tab label="All rendezvous">
+                        <div *ngFor="let rendezvous of rendezvous" class="rendezvous-card">
+                            <div (click)="navigateToRendezvousDetails(rendezvous.idRendezvous)">
+                                <div class="profile-info">
+                                    <img src="../../../../../assets/img/profile-img.jpg" class="profile-img" />
+                                    <div class="user-info">
+                                        <div class="user-name">{{ rendezvous.user.nom }} {{ rendezvous.user.prenom }}</div>
+                                    </div>
+                                </div>
+                            
+                                <div class="details">
+                                    <div class="title">{{ rendezvous.title }}</div>
+                                    <div class="description">{{ rendezvous.description }}</div>
+                                    <div class="info">
+                                        <div class="info-item">
+                                            <span><b>Location:</b></span>
+                                            <span>{{ rendezvous.location }}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span><b>Start Time:</b></span>
+                                            <span>{{ rendezvous.startDate }} / {{ rendezvous.startTime}}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span><b>End Time:</b></span>
+                                            <span>{{ rendezvous.endDate }} / {{ rendezvous.endTime}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p><b>Participants: </b></p>
+                                <div *ngFor="let participants of rendezvous.participants">
+                                    {{participants}}
+                                </div>
+
+                                <p><b>Organizer: </b>{{ rendezvous.organizer }}</p>
+                                <p><b>Status: </b>{{ rendezvous.status }}</p>
+                                <p><b>Reminder: </b>{{ rendezvous.reminder }}</p>
+                                <p><b>Created At: </b>{{ rendezvous.createdAt }}</p>
+                                <p><b>Last Updated At: </b>{{ rendezvous.updatedAt }}</p>
+
+                            </div>
+                        
+                            <a [routerLink]="['/frontoffice/rendezvous/', rendezvous.idRendezvous]" class="details-btn">Show details</a>
+                        </div>
+                    </mat-tab>
+                    
+                    <mat-tab label="By me">
+                        <div *ngFor="let rendezvousByOrganizer of rendezvousByOrganizer" class="rendezvous-card">
+                            <div (click)="navigateToRendezvousDetails(rendezvousByOrganizer.idRendezvous)">
+                                <div class="profile-info">
+                                    <img src="../../../../../assets/img/profile-img.jpg" class="profile-img" />
+                                    <div class="user-info">
+                                        <div class="user-name">{{ rendezvousByOrganizer.user.nom }} {{ rendezvousByOrganizer.user.prenom }}</div>
+                                    </div>
+                                </div>
+                            
+                                <div class="details">
+                                    <div class="title">{{ rendezvousByOrganizer.title }}</div>
+                                    <div class="description">{{ rendezvousByOrganizer.description }}</div>
+                                    <div class="info">
+                                        <div class="info-item">
+                                            <span><b>Location:</b></span>
+                                            <span>{{ rendezvousByOrganizer.location }}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span><b>Start Time:</b></span>
+                                            <span>{{ rendezvousByOrganizer.startDate }} / {{ rendezvousByOrganizer.startTime}}</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <span><b>End Time:</b></span>
+                                            <span>{{ rendezvousByOrganizer.endDate }} / {{ rendezvousByOrganizer.endTime}}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p><b>Participants: </b></p>
+                                <div *ngFor="let participants of rendezvousByOrganizer.participants">
+                                    {{participants}}
+                                </div>
+
+                                <p><b>Organizer: </b>{{ rendezvousByOrganizer.organizer }}</p>
+                                <p><b>Status: </b>{{ rendezvousByOrganizer.status }}</p>
+                                <p><b>Reminder: </b>{{ rendezvousByOrganizer.reminder }}</p>
+                                <p><b>Created At: </b>{{ rendezvousByOrganizer.createdAt }}</p>
+                                <p><b>Last Updated At: </b>{{ rendezvousByOrganizer.updatedAt }}</p>
+
+                            </div>
+                        
+                            <a [routerLink]="['/frontoffice/rendezvous/', rendezvousByOrganizer.idRendezvous]" class="details-btn">Show details</a>
+                        </div>
+                    </mat-tab>
+
+                </mat-tab-group>
+
+                
+
+            </div>
+        </div>
+
+        <app-sidebarRight></app-sidebarRight>
+
+    </div>
+    </div>
+</div>

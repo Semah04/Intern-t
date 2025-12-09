@@ -1,0 +1,93 @@
+<div class="w-full">
+  <app-navbar></app-navbar>
+  <div class="pt-16">
+    <div class="flex space-x-2 p-4 md:mx-56 mx-10">
+      <app-sidebar></app-sidebar>
+      <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+        <div class="container mx-auto py-8">
+          <div class="bg-gray-200 rounded-lg overflow-hidden shadow-md">
+            <div class="p-6">
+              <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Ajouter Votre Stage</h1>
+              <form [formGroup]="FormStage" (ngSubmit)="submitForm()">
+                <div class="formcontainer">
+                  <hr/>
+                  <div class="container">
+                    <label for="typeStage"><strong>Type de stage</strong></label>
+                    <select id="typeStage" name="typeStage" formControlName="typeStage" (change)="updateDuree()"   class="block w-full px-3 py-2 mt-1 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                      <option value="StageSocialEtHumaine" >Stage Social et Humaine</option>
+                      <option value="StageImmersionEntreprise" [selected]="stage.typeStage === 'StageImmersionEntreprise'">Stage Immersion Entreprise</option>
+                      <option value="StageIngenieur" [selected]="stage.typeStage === 'StageIngenieur'">Stage Ingénieur</option>
+                      <option value="StageOptionnel" [selected]="stage.typeStage === 'StageOptionnel'">Stage Optionnel</option>
+                    </select>
+                    <br>
+                    <br>
+                    <label for="nomEntreprise"><strong>Nom de l'Entreprise</strong></label>
+                    <input type="text" placeholder="Nom de l'Entreprise" formControlName="nomEntreprise" required>
+                    <div *ngIf="nomEntreprise.invalid && (nomEntreprise.dirty || nomEntreprise.touched)" class="alert alert-danger">
+  <div *ngIf="nomEntreprise.errors!['required']">
+    Nom de l'entreprise est obligatoire.
+  </div>
+  <div *ngIf="nomEntreprise.errors!['minlength']">
+    Le nom de l'entreprise doit avoir au moins 2 caractères.
+  </div>
+</div>
+                    <br>
+                    <br>
+                    <label for="lieu"><strong>Adresse</strong></label>
+                    <input type="text" placeholder="Adresse" formControlName="lieu" required>
+                    <div *ngIf="lieu.invalid && (lieu.dirty || lieu.touched)" class="alert alert-danger">
+  <div *ngIf="lieu.errors!['required']">
+    L'adresse est obligatoire.
+  </div>
+  <div *ngIf="lieu.errors!['minlength']">
+    L'adresse' doit avoir au moins 2 caractères.
+  </div>
+</div>
+                    <br>
+                    <br>
+                    <label for="dateDebut"><strong>Date de Début</strong></label>
+                    <br>
+                    <br>
+                    <input type="date" formControlName="dateDebut" required>
+                    <div *ngIf="dateDebut.invalid && (dateDebut.dirty || dateDebut.touched)" class="alert alert-danger">
+  <div *ngIf="dateDebut.errors!['required']">
+    Date de début est obligatoire.
+  </div>
+</div>
+                    <br>
+                    <br>
+                    <label for="dateFin"><strong>Date de Fin</strong></label>
+                    <br>
+                    <br>
+                    <input type="date" formControlName="dateFin" required (change)="updateDate()">
+        
+<div *ngIf="dateFin.invalid && (dateFin.dirty || dateFin.touched)" class="alert alert-danger">
+  <div *ngIf="dateFin.errors!['required']">
+    Date de fin est obligatoire.
+  </div>
+</div>
+                    <br>
+                    <br>
+                    <label for="duree"><strong>Durée de stage</strong></label>
+                    <select id="duree" name="duree" formControlName="duree" class="block w-full px-3 py-2 mt-1 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                      <option value="QuatreSemaines" [selected]="stage.duree === 'QuatreSemaines'">Quatre Semaines</option>
+                      <option value="SixSemaines" [selected]="stage.duree === 'SixSemaines'">Six Semaines</option>
+                      <option value="HuiteSemaines" [selected]="stage.duree === 'HuiteSemaines'">Huite Semaines</option>
+                    </select>
+                    
+                    </div>
+                  <div class="text-center">
+                    <button type="submit" class="btn btn-primary">{{ getButtonLabel() }}</button>
+                    <button type="reset" class="btn btn-primary">Réinitialiser</button>
+                  </div>
+                  <a routerLink="/frontoffice/document" class="inline-flex items-center px-4 py-2 text-sm font-medium text-center text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300">Retour</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <app-sidebarRight></app-sidebarRight>
+    </div>
+  </div>
+</div>

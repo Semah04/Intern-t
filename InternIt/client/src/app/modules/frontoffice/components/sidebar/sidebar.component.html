@@ -1,0 +1,94 @@
+
+<div class="w-full max-w-[300px] min-w-[250px] ">
+<div class="w-full bg-gray-400 rounded-lg shadow">
+  <div class="flex flex-col items-center py-10">
+
+    <img class="w-24 h-24 mb-3 rounded-full shadow-lg" [src]="userImage" alt="your Profil"/>
+    <h5 class="mb-1 text-xl font-medium text-gray-900">{{ user.nom }}&nbsp;{{ user.prenom }} </h5>
+
+    <span class="text-sm text-white">Web Developer</span>
+    <div class="flex mt-4 md:mt-6">
+      <a href="#" class="inline-flex items-center px-4 py-2 text-sm font-medium text-center text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300">Add friend</a>
+      <a href="#" class="py-2 px-4 ms-2 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-red-700 focus:z-10 focus:ring-4 focus:ring-gray-100">Message</a>
+    </div>
+  </div>
+</div>
+<div class="mt-6">
+  <div class="flex flex-col items-center justify-between mb-4 bg-gray-400 rounded-lg shadow p-4">
+    <div class="flex flex-col items-center">
+      <img src="/assets/images/esprit.png" alt="Image Description" class="w-50 h-50 rounded-full mb-2">
+      <span class="text-lg font-small text-gray-900">L'école Supérieure Privée d'Ingénierie et de Technologie</span>
+      <!-- Line below description -->
+      
+      <!-- Visit our site text -->
+      <span class="text-red-500">Visit our site</span>
+      <hr class="w-full border-b-2 border-red-500 mb-2">
+      <!-- Button -->
+      <button (click)="navigateToExternalUrl('https://esprit.tn/')" class="w-full py-2 px-4 mb-2 text-sm font-medium">
+        <span class="circle1"></span>
+        <span class="circle2"></span>
+        <span class="circle3"></span>
+        <span class="circle4"></span>
+        <span class="circle5"></span>
+        <span class="text">ESPRIT</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<div class="mt-6">
+  <!-- BEGIN: ed8c6549bwf9 -->
+  <div class="mt-6">
+    <div class="flex flex-col items-center justify-between mb-4 bg-gray-400 rounded-lg shadow p-4">
+      <button routerLink="/frontoffice/offre" class="w-full py-2 px-4 mb-2 text-sm font-medium"><span class="circle1"></span>
+        <span class="circle2"></span>
+        <span class="circle3"></span>
+        <span class="circle4"></span>
+        <span class="circle5"></span>
+        <span class="text">Offre</span>
+        </button>
+      <button routerLink="/frontoffice/event" class="w-full py-2 px-4 mb-2 text-sm font-medium "><span class="circle1"></span>
+        <span class="circle2"></span>
+        <span class="circle3"></span>
+        <span class="circle4"></span>
+        <span class="circle5"></span>
+        <span class="text">Event</span></button>
+      <button routerLink="/frontoffice/document" class="w-full py-2 px-4 mb-2 text-sm font-medium ">  <span class="circle1"></span>
+        <span class="circle2"></span>
+        <span class="circle3"></span>
+        <span class="circle4"></span>
+        <span class="circle5"></span>
+        <span class="text">Document</span></button>
+      <button routerLink="/frontoffice/journal" class="w-full py-2 px-4 mb-2 text-sm font-medium "><span class="circle1"></span>
+        <span class="circle2"></span>
+        <span class="circle3"></span>
+        <span class="circle4"></span>
+        <span class="circle5"></span>
+        <span class="text">Journal</span></button>
+      <button routerLink="/frontoffice/actualite" class="w-full py-2 px-4 mb-2 text-sm font-medium "><span class="circle1"></span>
+        <span class="circle2"></span>
+        <span class="circle3"></span>
+        <span class="circle4"></span>
+        <span class="circle5"></span>
+        <span class="text">Posts</span></button>
+      <button routerLink="/frontoffice/reclamation" class="w-full py-2 px-4 mb-2 text-sm font-medium "><span class="circle1"></span>
+        <span class="circle2"></span>
+        <span class="circle3"></span>
+        <span class="circle4"></span>
+        <span class="circle5"></span>
+        <span class="text">Reclamations</span></button>
+      <button routerLink="/frontoffice/rendezvous/all" class="w-full py-2 px-4 mb-2 text-sm font-medium "><span class="circle1"></span>
+        <span class="circle2"></span>
+        <span class="circle3"></span>
+        <span class="circle4"></span>
+        <span class="circle5"></span>
+        <span class="text">Rendez-vous</span></button>
+    
+    </div>
+  </div>
+  <!-- END: ed8c6549bwf9 -->
+
+</div>
+</div>
+

@@ -1,0 +1,84 @@
+<app-backheader></app-backheader>
+<app-Sidebar></app-Sidebar>
+
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item" routerLink="/backoffice/users">Users</li>
+        <li class="breadcrumb-item active">User Profile</li>
+      </ol>
+    </nav>
+  </div><!-- End Page Title -->
+
+  <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+    <div class="container mx-auto mt-10">
+      <div class="max-w-md mx-auto bg-white rounded-lg overflow-hidden md:max-w-xl">
+        <div class="md:flex">
+          <div class="w-full">
+            <div class="p-4">
+              <h1 class="text-2xl text-center font-semibold text-gray-800">
+                User Profile
+              </h1>
+              <form [formGroup]="userForm" class="mt-6" (ngSubmit)="onSubmit()">
+                <!-- Nom et prénom -->
+                <div class="mb-4">
+                  <label for="nom" class="block mb-2 text-sm text-gray-600">Nom</label>
+                  <input type="text" id="nom" formControlName="nom"
+                    class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-5"
+                    autofocus />
+                </div>
+                <div class="mb-4">
+                  <label for="prenom" class="block mb-2 text-sm text-gray-600">Prénom</label>
+                  <input type="text" id="prenom" formControlName="prenom"
+                    class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                    autofocus />
+                </div>
+                <!-- CIN et téléphone -->
+                <div class="mb-4">
+                  <label for="cin" class="block mb-2 text-sm text-gray-600">CIN</label>
+                  <input type="text" id="cin" formControlName="cin"
+                    class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                    autofocus />
+                </div>
+                <div class="mb-4">
+                  <label for="tel" class="block mb-2 text-sm text-gray-600">Téléphone</label>
+                  <input type="text" id="tel" formControlName="tel"
+                    class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                    autofocus />
+                </div>
+                <!-- Image de profil -->
+                <div class="mb-4">
+                  <label for="dateNaissance" class="block mb-2 text-sm text-gray-600">Date de naissance</label>
+                  <input type="date" id="dateNaissance" formControlName="dateNaissance"
+                    class="w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                    autofocus />
+                </div>
+                <!-- Bouton de soumission -->
+                <button type="submit"
+                  class="w-full py-2 px-4 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:bg-blue-600">
+                  Enregistrer
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+          
+
+            <!--  
+                <div class="mb-3">
+              <label for="image" class="form-label">Profile Image</label>
+              <img [src]="user.imageUser" alt="Profile Image" class="img-fluid">
+            </div>
+              Add more fields as needed 
+            -->
+
+  
+</main>
+
+<app-backfooter></app-backfooter>

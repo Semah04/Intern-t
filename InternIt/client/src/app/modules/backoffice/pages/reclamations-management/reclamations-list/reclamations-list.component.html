@@ -1,0 +1,86 @@
+<app-backheader></app-backheader>
+<app-Sidebar></app-Sidebar>
+<main id="main" class="main mt-20">
+  <div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Claims</li>
+      </ol>
+    </nav>
+  </div><!-- End Page Title -->
+  <div class="text-center">
+    <!-- <button type="button" class="btn btn-rouge" data-bs-toggle="modal" data-bs-target="#exampleModal" routerLink="/backoffice/forum/add">
+      Add new
+    </button> -->
+  </div>  
+  <br>
+
+  <div routerLink="statistics" style="background-color: #4CAF50; color: aliceblue; padding: 10px;border-radius: 10px; width: fit-content; margin-left: auto; margin-right: 10px; margin-bottom: 10px;">
+    <button>Check statistics</button>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+
+          <div class="card ">
+            <div class="card-body ">
+              <h5 class="card-title">All Claims</h5>
+            
+              <!-- Table with stripped rows -->
+              <table class="table datatable">
+                <thead>
+                  <tr>
+                    <!-- <th><b>ID</b></th> -->
+                    <th>Title</th>
+                    <th>Content</th>
+                    <th>Tag</th>
+                    <th data-type="date" data-format="YYYY/DD/MM">Date</th>
+                    <!-- <th>Attachement</th> -->
+                    <th>Actions</th>
+
+
+                  </tr>
+                </thead>
+                <tbody>
+
+                  <tr *ngFor="let reclamation of reclamations">
+                    <!-- <td>{{reclamation.idReclamation}}</td> -->
+                    <td>{{reclamation.titreReclamation}}</td>
+                    <td>{{reclamation.contenuReclamation}}</td>
+                    <td>{{reclamation.tag}}</td>
+                    <td data-type="date" data-format="YYYY/DD/MM">{{reclamation.dateReclamation}}</td>
+                    <!-- <td>{{reclamation.attachement}}</td> -->
+                     
+                    <td>
+                        <!-- <button><span class="icon">
+                        <i class="ri-edit-2-line"></i>
+                        </span></button>
+                        &nbsp; -->
+                            <a [routerLink]="['/backoffice/reclamations/', reclamation.idReclamation]" style="text-decoration: none;">
+                                <button style="background-color: #4CAF50; color: white; border: none; padding: 8px 16px; text-align: center; text-decoration: none; display: inline-block; font-size: 16px; margin: 4px 2px; cursor: pointer; border-radius: 4px;">See details</button>
+                            </a>
+                        <!-- &nbsp;
+                        <button><span class="icon">
+                        <i class="bi bi-eye"></i>
+                        </span></button> -->
+
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- End Table with stripped rows -->
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-backfooter></app-backfooter>

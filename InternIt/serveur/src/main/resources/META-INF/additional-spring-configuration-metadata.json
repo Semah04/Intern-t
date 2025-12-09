@@ -1,0 +1,9 @@
+{
+  "properties": [
+    {
+      "name": "image.upload.directory",
+      "type": "java.lang.String",
+      "description": "The directory where uploaded images will be stored."
+    }
+  ]
+}

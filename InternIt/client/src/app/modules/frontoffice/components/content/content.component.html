@@ -1,0 +1,19 @@
+
+<div class="flex flex-col gap-y-3 mb-10">
+
+<div class="container mx-auto py-8">
+  <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Forum</h1>
+  </div>
+  
+  <app-start-post class="hidden md:block"></app-start-post>
+<!-- make items comme posts linkedin and stackoverflow  -->
+  <div class="flex items-center justify-between mb-4">
+    <h3 class="text-xl font-medium text-gray-900">Posts</h3>
+    <a href="#" class="text-sm text-gray-900">See all</a>
+    
+  </div>
+  <br>
+  
+    <div *ngFor="let post of allPosts"  class="post-wrapper mb-4">
+      <app-post [post]="post" (refresh)="refresh()"></app-post>
+  </div>

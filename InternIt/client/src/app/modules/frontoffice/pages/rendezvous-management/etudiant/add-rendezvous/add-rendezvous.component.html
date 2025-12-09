@@ -1,0 +1,158 @@
+<div class="w-full">
+    <app-navbar/>
+    <div class="pt-16">
+    <div class="flex space-x-2 p-4 md:mx-56 mx-10">
+        <app-sidebar></app-sidebar>
+
+        <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+            
+            <div class="container mx-auto py-8" style="display: flex; flex-direction: column; gap: 20px">
+                <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Create a new rendez-vous</h1>
+
+                <button routerLink="/frontoffice/rendezvous/all" style="text-decoration: underline; display: flex; align-items: start;">< Back</button>
+
+                <form [formGroup]="addRdvForm" (ngSubmit)="onSubmit()">
+
+                    <div style="display: flex; flex-direction: column; gap: 10px;" class="form-group">
+
+                        <!-- TITLE -->
+                        <input style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" type="text" formControlName="title" class="form-control" placeholder="title">
+                        <!-- TITLE CONTROLS -->
+                        <div *ngIf="addRdvForm.controls['title'].errors && addRdvForm.get('title')?.touched">
+                            <div *ngIf="addRdvForm.controls['title'].hasError('required')" style="color: brown; font-style: italic;">
+                                title required
+                            </div>
+                            <div *ngIf="addRdvForm.controls['title'].hasError('minlength')" style="color: brown; font-style: italic;">
+                                minimum length is 3 caracters
+                            </div>
+                        </div>
+
+                        <!-- DESCRIPTION -->
+                        <input style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" type="text" formControlName="description" class="form-control" placeholder="description">
+                        <!-- DESCRIPTION CONTROLS -->
+                        <div *ngIf="addRdvForm.controls['description'].errors && addRdvForm.get('description')!.touched">
+                            <div *ngIf="addRdvForm.controls['description'].hasError('required')" style="color: brown; font-style: italic;">
+                                description required
+                            </div>
+                            <div *ngIf="addRdvForm.controls['description'].hasError('minlength')" style="color: brown; font-style: italic;">
+                                minimum length is 3 caracters
+                            </div>
+                        </div>
+
+                        <!-- LOCATION -->
+                        <input style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" type="text" formControlName="location" class="form-control" placeholder="location">
+                        <!-- LOCATION CONTROLS -->
+                        <div *ngIf="addRdvForm.controls['location'].errors && addRdvForm.get('location')?.touched">
+                            <div *ngIf="addRdvForm.controls['location'].hasError('required')" style="color: brown; font-style: italic;">
+                                location required
+                            </div>
+                            <div *ngIf="addRdvForm.controls['location'].hasError('minlength')" style="color: brown; font-style: italic;">
+                                minimum length is 3 caracters
+                            </div>
+                        </div>
+
+                        <!-- Start Date and Time -->
+                        <div class="form-group">
+                            <label for="startDate">Start Date  </label>
+                            <input type="date" class="form-control" formControlName="startDate" style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;">
+                            <div *ngIf="addRdvForm.get('startDate')?.errors && addRdvForm.get('startDate')?.touched" class="text-danger">
+                                <div *ngIf="addRdvForm.get('startDate')?.hasError('required')" style="color: brown; font-style: italic;">Start Date is required</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="startTime">Start Time  </label>
+                            <input type="time" class="form-control" formControlName="startTime" style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;">
+                            <div *ngIf="addRdvForm.get('startTime')?.errors && addRdvForm.get('startTime')?.touched" class="text-danger">
+                                <div *ngIf="addRdvForm.get('startTime')?.hasError('required')" style="color: brown; font-style: italic;">Start Time is required</div>
+                            </div>
+                        </div>
+
+                        <!-- End Date and Time -->
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" class="form-control" formControlName="endDate" style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;">
+                            <div *ngIf="addRdvForm.get('endDate')?.errors && addRdvForm.get('endDate')?.touched" class="text-danger">
+                                <div *ngIf="addRdvForm.get('endDate')?.hasError('required')" style="color: brown; font-style: italic;">End Date is required</div>
+                                <div *ngIf="addRdvForm.hasError('endDateBeforeStartDate')" class="text-danger">
+                                    End Date must be after Start Date
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">End Time</label>
+                            <input type="time" class="form-control" formControlName="endTime" style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;">
+                            <div *ngIf="addRdvForm.get('endTime')?.errors && addRdvForm.get('endTime')?.touched" class="text-danger">
+                                <div *ngIf="addRdvForm.get('endTime')?.hasError('required')" style="color: brown; font-style: italic;">End Time is required</div>
+                            </div>
+                        </div>
+
+                        <!-- PARTICIPANTS -->
+                        <div>
+                            <label for="status">Participants: <i>Hold Ctrl to select multiple</i></label>
+                            <select formControlName="participants" class="form-control" multiple style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" [(ngModel)]="selectedParticipants">
+                                <option value="" disabled>Select participants</option>
+                                <!-- Here you can dynamically generate options for participants -->
+                                <!-- For example, if you have a participants array in your component containing participant names -->
+                                <option *ngFor="let participant of participants" [value]="participant">{{ participant }}</option>
+                            </select>
+                            <!-- PARTICIPANTS CONTROLS -->
+                            <div *ngIf="addRdvForm.get('participants')?.errors && addRdvForm.get('participants')?.touched">
+                                <div *ngIf="addRdvForm.get('participants')?.hasError('required')" style="color: brown; font-style: italic;">
+                                    Participants required
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STATUS -->
+                        <div>
+                            <label for="status">Status:</label>
+                            <select style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" formControlName="status" id="status">
+                                <option value="SCHEDULED">Scheduled</option>
+                                <option value="CANCELED">Canceled</option>
+                                <option value="COMPLETED">Completed</option>
+                            </select>
+                            <!-- STATUS CONTROLS -->
+                            <div *ngIf="addRdvForm.controls['status'].errors && addRdvForm.get('status')?.touched">
+                                <div *ngIf="addRdvForm.controls['status'].hasError('required')" style="color: brown; font-style: italic;">
+                                    status required
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- REMINDER -->
+                        <div>
+                            <label for="reminder">Reminder:</label>
+                            <select style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" formControlName="reminder" id="reminder">
+                                <option value="NONE">None</option>
+                                <option value="FIVE_MINUTES">5 minutes before</option>
+                                <option value="TEN_MINUTES">10 minutes before</option>
+                                <option value="THIRTY_MINUTES">30 minutes before</option>
+                                <option value="ONE_HOUR">1 hour before</option>
+                                <option value="ONE_DAY">1 day before</option>
+                            </select>
+                            <!-- REMINDER CONTROLS -->
+                            <div *ngIf="addRdvForm.controls['reminder'].errors && addRdvForm.get('reminder')?.touched">
+                                <div *ngIf="addRdvForm.controls['reminder'].hasError('required')" style="color: brown; font-style: italic;">
+                                    reminder required
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div style="display: flex; flex-direction: row;">
+                        <button type="submit" (click)="reset()" class="btn btn-warning" style="background-color: rgba(228, 228, 228, 0.667); border-radius: 10px; padding: 10px; color: rgb(24, 24, 24); margin: 10px;">Cancel</button>
+                        <button type="submit" [disabled]="addRdvForm.invalid" class="btn btn-success" style="background-color: brown; border-radius: 10px; padding: 10px; color: aliceblue; margin: 10px; width: 100%;">Create</button>    
+                    </div>
+
+                </form>
+                
+
+            </div>
+        </div>
+
+        <app-sidebarRight></app-sidebarRight>
+
+    </div>
+    </div>
+</div>

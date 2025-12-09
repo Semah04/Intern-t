@@ -1,0 +1,57 @@
+<div class="w-full">
+  <app-navbar/>
+  <div class="pt-16">
+  <div class="flex space-x-2 p-4 md:mx-56 mx-10">
+      <app-sidebar></app-sidebar>
+          <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+                       
+
+
+            <div class="container mx-auto py-8" style="display: flex; flex-direction: column; gap: 20px">
+              <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Claims</h1>
+
+              <!-- <button mat-button (click)="openModal()">Open Modal</button> -->
+
+                <div style="display: flex; flex-direction: row;">
+                  <button routerLink="/frontoffice/reclamation/add" style="background-color: brown; border-radius: 10px; padding: 10px; color: aliceblue; margin: 10px; width: 100%;">Create a new complaint</button>
+                </div>
+                
+                <div style="font-weight: bold; font-size: large; margin-top: 20px;">My claims</div>
+                <div *ngFor = "let reclamation of reclamations" style="padding-top: 10px;" class="">
+
+                  <div style="display: flex; flex-direction: row; gap: 10px; padding-bottom: 10px;">
+                    <img src="../../../../../assets/img/profile-img.jpg" style="border-radius: 50%; width: 50px;" />
+                    <div style="display: flex; flex-direction: column; padding-top: 10px;">
+                      <div style="font-weight: bold;">{{user.nom}} {{user.prenom}}</div>
+                      <!-- <div style="font-style: italic; font-size: small; color: rgb(144, 144, 144); margin-top: -5px;">4éme SAE 6</div> -->
+                    </div>
+                  </div>
+                  
+                  <div style="display: flex; flex-direction: row; gap: 10px; padding-bottom: 5px;">Tag: <div style="color: white; background-color: blueviolet; border-radius: 5px; padding-left: 10px; padding-right: 10px;">#{{reclamation.tag}}</div></div>
+
+                  <div style="font-weight: bold; display: flex; flex-direction: row; gap: 10px;">
+                    <div>{{reclamation.titreReclamation}}</div>
+                  </div>
+                  <div>{{reclamation.contenuReclamation}}</div>
+
+                  <a [routerLink]="['/frontoffice/reclamation/', reclamation.idReclamation]" style="text-decoration: none;">
+                    <button style="background-color: #8b4caf; color: white; border: none; padding: 8px 16px; text-align: center; text-decoration: none; display: inline-block; font-size: 16px; margin: 4px 2px; cursor: pointer; border-radius: 4px;">Show details</button>
+                  </a>
+                  
+                </div>
+            
+
+            </div>
+            
+
+
+
+
+
+
+
+           </div>
+      <app-sidebarRight></app-sidebarRight>
+  </div>
+  </div>
+</div>

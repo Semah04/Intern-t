@@ -1,0 +1,62 @@
+<div class="w-full">
+  <app-navbar></app-navbar>
+  <div class="pt-16">
+    <div class="flex space-x-2 p-4 md:mx-56 mx-10">
+      <app-sidebar></app-sidebar>
+
+      
+      <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+      
+        <div class="bg-gray-200 min-h-screen py-8">
+      
+          <div class="container mx-auto">
+            <div class="flex justify-center">
+              
+            </div>
+           
+            <br>
+
+<div class="container mx-auto">
+  <div class="card">
+    <div class="card-body">
+      <form [formGroup]="formJournal" (submit)="submitForm()">
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="alert alert-danger" *ngIf="dateJournal && dateJournal.invalid && (dateJournal.touched || dateJournal.dirty)">
+              <div *ngIf="dateJournal.errors && dateJournal.errors['required']">Date is required</div>
+            </div>
+            
+          </div>
+          
+          <div class="col-12">
+            <label for="inputTache" class="form-label">Tâche</label>
+            <angular-editor formControlName="tache" id="inputTache" [config]="editorConfig"></angular-editor>
+            <div class="alert alert-danger" *ngIf="tache && tache.invalid && (tache.touched || tache.dirty)">
+              <div *ngIf="tache.errors && tache.errors['required']">tache ne peut pas etre vide</div>
+            </div>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="bg-gray-500 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded">{{ getButtonLabel() }}</button>
+            &nbsp;
+            <button type="reset" class="bg-gray-500 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded" >Réinitialiser</button>
+            &nbsp;
+            <a href="/frontoffice/journal" class="inline-flex items-center px-4 py-2 text-sm font-medium text-center
+            text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 
+            focus:outline-none focus:ring-red-300">Retour</a>
+          </div>
+        </div>
+      </form><!-- Fin du formulaire -->
+    </div>
+  </div>
+  
+</div>
+
+
+          </div>
+        </div>
+      </div>
+
+      <app-sidebarRight></app-sidebarRight>
+    </div>
+  </div>
+</div>

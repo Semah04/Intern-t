@@ -1,0 +1,34 @@
+<main id="main" class="main">
+    <div mat-dialog-title class="cc">
+      <h1>Postulation Form</h1>
+      <hr />
+    </div>
+    <form [formGroup]="postulationForm" (ngSubmit)="onFormSubmit()">
+      <div mat-dialog-content class="content custom-dialog-content">
+        <!-- Ajoutez le champ caché pour l'ID de la publication -->
+        <input type="hidden" formControlName="publicationId" [value]="publicationId">
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>CV</mat-label>
+            <input matInput type="text" formControlName="cv" placeholder="Enter your CV" />
+            <mat-error *ngIf="postulationForm.get('cv')?.hasError('required')">CV is required</mat-error>
+          </mat-form-field>
+        </div>
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Lettre Motivation</mat-label>
+            <input matInput type="text" formControlName="lettreMotivation" placeholder="Enter your lettreMotivation" />
+            <mat-error *ngIf="postulationForm.get('lettreMotivation')?.hasError('required')">Lettre Motivation is required</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+      <hr />
+      <div mat-dialog-actions class="action">
+        <button mat-raised-button type="button" [mat-dialog-close]="false">
+          Cancel
+        </button>
+        <button mat-raised-button color="primary" type="submit">Save</button>
+      </div>
+    </form>
+  </main>
+  

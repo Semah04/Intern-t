@@ -1,0 +1,80 @@
+<app-backheader></app-backheader>
+<app-Sidebar></app-Sidebar>
+<main id="main" class="main mt-20">
+  <div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Claims</li>
+      </ol>
+    </nav>
+  </div><!-- End Page Title -->
+  <div class="text-center">
+    <!-- <button type="button" class="btn btn-rouge" data-bs-toggle="modal" data-bs-target="#exampleModal" routerLink="/backoffice/forum/add">
+      Add new
+    </button> -->
+  </div>  
+  <br>
+
+  <div routerLink="/backoffice/reclamations" style="background-color: #4CAF50; color: aliceblue; padding: 10px;border-radius: 10px; width: fit-content; margin-bottom: 10px;">
+    <button>< Back</button>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+
+          <div class="card ">
+            <div class="card-body">
+              <h5 class="card-title">Statistics</h5>
+
+              <h2>Total Reclamations: {{ totalReclamations }}</h2>
+
+              <div>
+                <h2>Total Reclamations by Tag</h2>
+                <ul>
+                  <li *ngFor="let entry of totalReclamationsByTag | keyvalue">
+                    {{ entry.key }}: {{ entry.value }}
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h2>Average Response Time</h2>
+                <p>{{ averageResponseTime }} seconds</p>
+              </div>
+
+              <div style="display: flex; flex-direction: row; gap: 10px; width: 100%;">
+                <div style="display: block; min-width: 500px;">
+                  <canvas baseChart
+                          [datasets]="reclamationsByTagData"
+                          [labels]="reclamationsByTagLabels"
+                          [options]="{ responsive: true }">
+                  </canvas>
+                </div>
+  
+                <div style="display: block;">
+                  <canvas baseChart
+                          [datasets]="pieChartData"
+                          [labels]="pieChartLabels"
+                          [options]="pieChartOptions"
+                          [legend]="pieChartLegend"
+                          [type]="pieChartType"
+                          [plugins]="pieChartPlugins">
+                  </canvas>
+                </div>
+              </div>
+            
+              
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-backfooter></app-backfooter>

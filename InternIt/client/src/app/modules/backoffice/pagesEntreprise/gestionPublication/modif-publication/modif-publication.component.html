@@ -1,0 +1,91 @@
+<main id="main" class="main">
+  <div mat-dialog-title class="cc">
+    <h1>Modification de la Publication</h1>
+    <hr />
+  </div>
+  <form [formGroup]="modifForm" (ngSubmit)="onSubmit()">
+    <div mat-dialog-content class="content custom-dialog-content">
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Titre de la Publication</mat-label>
+          <input matInput formControlName="titrePublication" />
+          <mat-error *ngIf="modifForm.get('titrePublication')?.invalid && (modifForm.get('titrePublication')?.dirty || modifForm.get('titrePublication')?.touched)">
+            Titre de la Publication requis
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Description de la Publication</mat-label>
+          <textarea matInput formControlName="descriptionPublication"></textarea>
+          <mat-error *ngIf="modifForm.get('descriptionPublication')?.invalid && (modifForm.get('descriptionPublication')?.dirty || modifForm.get('descriptionPublication')?.touched)">
+            Description de la Publication requis
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre de Places</mat-label>
+          <input matInput type="number" formControlName="nbrPlace" />
+          <mat-error *ngIf="modifForm.get('nbrPlace')?.invalid && (modifForm.get('nbrPlace')?.dirty || modifForm.get('nbrPlace')?.touched)">
+            Nombre de Places requis
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Datefin de la Publication</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="Datefin" />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          <mat-error *ngIf="modifForm.get('Datefin')?.invalid && (modifForm.get('Datefin')?.dirty || modifForm.get('Datefin')?.touched)">
+            Datefin de la Publication requis
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option *ngFor="let option of statusOptions" [value]="option">{{ option }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="modifForm.get('status')?.invalid && (modifForm.get('status')?.dirty || modifForm.get('status')?.touched)">
+            Status requis
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <!-- Ajout des nouveaux champs -->
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Date de Création</mat-label>
+          <input matInput formControlName="datecreation" readonly />
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Entreprise</mat-label>
+          <input matInput formControlName="entreprise" />
+          <mat-error *ngIf="modifForm.get('entreprise')?.invalid && (modifForm.get('entreprise')?.dirty || modifForm.get('entreprise')?.touched)">
+            Entreprise requis
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Type d'Offre</mat-label>
+          <input matInput formControlName="typeoffre" />
+          <mat-error *ngIf="modifForm.get('typeoffre')?.invalid && (modifForm.get('typeoffre')?.dirty || modifForm.get('typeoffre')?.touched)">
+            Type d'Offre requis
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <hr />
+    <div mat-dialog-actions class="action">
+      <button mat-raised-button type="button" [mat-dialog-close]="false">
+        Annuler
+      </button>
+      <button mat-raised-button color="primary" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</main>

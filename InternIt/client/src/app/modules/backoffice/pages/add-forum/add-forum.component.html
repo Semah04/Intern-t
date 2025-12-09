@@ -1,0 +1,62 @@
+<app-backheader></app-backheader>
+<app-Sidebar></app-Sidebar>
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">ajouter post</li>
+      </ol>
+    </nav>
+  </div><!-- End Page Title -->
+
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+
+          <div class="card">
+            <div class="card-body custom-card-body">
+             <h5 class="card-title">   </h5>
+
+             
+            
+              <!-- formulaire to add user -->
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title"> Ajouter nouveau post</h5>
+    
+                  <!-- Vertical Form -->
+                  <form class="row g-3">
+                    <div class="col-12">
+                      <label for="inputNanme4" class="form-label">Titre post</label>
+                      <input type="text" class="form-control" name="titrePost" id="inputNanme4" [(ngModel)]="titrePost">
+                    </div>
+                    <div class="col-12">
+                      <label for="inputEmail4" class="form-label">Description</label>
+                      <input type="email" name="descriptionPost" [(ngModel)]="descriptionPost" class="form-control" id="inputEmail4">
+                    </div>
+                    <div class="col-12">
+                      <label for="inputPassword4" class="form-label">Password</label>
+                      <input type="file" class="form-control" id="inputPassword4">
+                    </div>
+                    
+                    <div class="text-center">
+                      <button type="submit" class="btn btn-rouge" (click)="savePost()">Submit</button>
+                      <button type="reset" class="btn btn-gris">Reset</button>
+                    </div>
+                  </form><!-- Vertical Form -->
+    
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-backfooter></app-backfooter>

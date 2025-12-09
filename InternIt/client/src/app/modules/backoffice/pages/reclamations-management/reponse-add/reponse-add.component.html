@@ -1,0 +1,64 @@
+<app-backheader></app-backheader>
+<app-Sidebar></app-Sidebar>
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active">Answer</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="card">
+            <div class="card-body custom-card-body">
+              <h5 class="card-title"></h5>
+
+              <!-- formulaire to add user -->
+              <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">Answer this claim</h5>
+
+                  <button routerLink="/backoffice/reclamations" style="text-decoration: underline;">< Back</button>
+
+                    <form [formGroup]="addRepForm" (ngSubmit)="onSubmit()">
+
+                        <div style="display: flex; flex-direction: column; gap: 10px;" class="form-group">
+                            <!-- <div style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" type="text" formControlName="title" class="form-control" placeholder="title">User: Nader Ouali (unchangeable)</div> -->
+                            <input style="border: 1px solid black; border-radius: 10px; padding: 10px; width: 100%;" type="text" formControlName="contenuReponse" class="form-control" placeholder="content">
+
+                            <input type="hidden" formControlName="dateReponse">
+                        </div>
+
+                        <!-- <div *ngIf="addRecForm.controls['titreReclamation'].errors && addRecForm.get('titreReclamation')?.touched">
+                            <div *ngIf="addRecForm.controls['titreReclamation'].hasError('required')" style="color: brown;">
+                                required
+                            </div>
+                            <div *ngIf="addRecForm.controls['titreReclamation'].hasError('minlength')" style="color: brown;">
+                                Message minLength
+                            </div>
+                        </div> -->
+
+                        <div style="width: 100%;">
+                            <button type="submit" (click)="reset()" class="btn btn-warning" style="background-color: rgba(228, 228, 228, 0.667); border-radius: 10px; padding: 10px; color: rgb(24, 24, 24); margin: 10px; width: fit-content;">Cancel</button>
+                            <button type="submit" [disabled]="addRepForm.invalid" class="btn btn-success" style="background-color: brown; border-radius: 10px; padding: 10px; color: aliceblue; margin: 10px; width: fit-content;">Create</button>    
+                        </div>
+
+                    </form>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-backfooter></app-backfooter>

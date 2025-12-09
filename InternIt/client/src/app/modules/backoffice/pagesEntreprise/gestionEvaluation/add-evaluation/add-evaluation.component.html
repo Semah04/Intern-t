@@ -1,0 +1,185 @@
+<app-header></app-header>
+<app-sidebarEnreprise></app-sidebarEnreprise>
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item" routerLink="/backoffice/users">Evaluation</li>
+        <li class="breadcrumb-item active">ajouter nouvelle evaluation</li>
+      </ol>
+    </nav>
+  </div><!-- End Page Title -->
+
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+
+          <div class="card">
+            <div class="card-body custom-card-body">
+              <h5 class="m-2">
+               labeeeel
+              </h5>
+              
+              <!-- Formulaire pour ajouter un utilisateur -->
+              <div class="card">
+                <div class="card-body">
+                  <form [formGroup]="FormEvaluation" (submit)="submitForm()">
+                    <div class="row g-3">
+
+                      <div class="col-md-6">
+                        <label for="motivation" class="form-label">Motivation</label>
+                        <select id="motivation" class="form-select" formControlName="motivation">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="espritInitiative" class="form-label">espritInitiative</label>
+                        <select id="espritInitiative" class="form-select" formControlName="espritInitiative">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="evolution" class="form-label">evolution</label>
+                        <select id="evolution" class="form-select" formControlName="evolution">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="responsabilite" class="form-label">responsabilite</label>
+                        <select id="responsabilite" class="form-select" formControlName="responsabilite">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="capaciteTravail" class="form-label">capaciteTravail</label>
+                        <select id="capaciteTravail" class="form-select" formControlName="capaciteTravail">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="adaptation" class="form-label">adaptation</label>
+                        <select id="adaptation" class="form-select" formControlName="adaptation">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="communication" class="form-label">communication</label>
+                        <select id="communication" class="form-select" formControlName="communication">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="expression" class="form-label">expression</label>
+                        <select id="expression" class="form-select" formControlName="expression">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="volonteProgression" class="form-label">volonteProgression</label>
+                        <select id="volonteProgression" class="form-select" formControlName="volonteProgression">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="remarque" class="form-label">remarque</label>
+                        <select id="remarque" class="form-select" formControlName="remarque">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="interetAtivite" class="form-label">interetAtivite</label>
+                        <select id="interetAtivite" class="form-select" formControlName="interetAtivite">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="attentivite" class="form-label">attentivite</label>
+                        <select id="attentivite" class="form-select" formControlName="attentivite">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="capabilite" class="form-label">capabilite</label>
+                        <select id="capabilite" class="form-select" formControlName="capabilite">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="realisationTravail" class="form-label">realisationTravail</label>
+                        <select id="realisationTravail" class="form-select" formControlName="realisationTravail">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of typesEvaluation" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="avisFinal" class="form-label">avisFinal</label>
+                        <select id="avisFinal" class="form-select" formControlName="avisFinal">
+                          <option value="" disabled selected>Choisissez...</option>
+                          <option *ngFor="let type of avisFinal" [value]="type">{{ type }}</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="signature" class="form-label">Signature</label>
+                        <input type="text" id="signature" class="form-control" formControlName="signature">
+                    </div>
+            
+                    <div class="col-md-6">
+                        <label for="remarqueEncadrant" class="form-label">Remarque de l'encadrant</label>
+                        <input type="text" id="remarqueEncadrant" class="form-control" formControlName="remarqueEncadrant">
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="moyenne" class="form-label">Moyenne</label>
+                      <input type="number" id="moyenne" class="form-control" formControlName="moyenne">
+                  </div>
+                     
+                          
+            
+                      
+                      <div class="text-center">
+                        <button type="submit" class="bg-gray-500 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded" >{{ getButtonLabel() }}</button>
+                        &nbsp;
+                        <button type="reset" class="bg-gray-500 hover:bg-gray-400 text-white font-bold py-2 px-4 rounded">Réinitialiser</button>
+                      </div>
+                    </div>
+                  </form><!-- Fin du formulaire -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

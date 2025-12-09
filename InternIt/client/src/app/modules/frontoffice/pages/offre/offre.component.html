@@ -1,0 +1,90 @@
+
+<head>
+  <link href="/assets/css/styleoffre.css" rel="stylesheet">
+</head>
+<div class="w-full">
+  <app-navbar/>
+  <div class="pt-16">
+  <div class="flex space-x-2 p-4 md:mx-56 mx-10">
+      <app-sidebar></app-sidebar>
+     
+      <div class="w-full h-full border-2 border-gray-400 rounded-lg shadow p-2">
+         
+        <div class="middle">
+          <!------------------- STORIES -------------------->
+          <div class="stories">
+            <div class="story">
+              <div class="profile-picture">
+                <img src="/assets/images/profil.jpg">
+              </div>
+              <p class="name">Your Story</p>
+            </div>
+            <div class="story">
+              <div class="profile-picture">
+                <img src="/assets/images/profile-1.jpg">
+              </div>
+              <p class="name">Lilla James</p>
+            </div>
+            <div class="story">
+              <div class="profile-picture">
+                <img src="/assets/images/profile-2.jpg">
+              </div>
+              <p class="name">Winnie Hale</p>
+            </div>
+            <div class="story">
+              <div class="profile-picture">
+                <img src="/assets/images/profile-3.jpg">
+              </div>
+              <p class="name">Daniel Bale</p>
+            </div>
+            <div class="story">
+              <div class="profile-picture">
+                <img src="/assets/images/profile-4.jpg">
+              </div>
+              <p class="name">Jane Doe</p>
+            </div>
+            <div class="story">
+              <div class="profile-picture">
+                <img src="/assets/images/profile-5.jpg">
+              </div>
+              <p class="name">Tina White</p>
+            </div>
+          </div>
+          <div *ngFor="let publication of publications">
+          <div class="feeds">
+            <div class="feed">
+              <div class="head">
+                <div class="user">
+                  <div class="profile-picture">
+                    <img src="/assets/images/profile-5.jpg" alt="">
+                  </div>
+                  <div class="info">
+                    <h3>Lionel Messi</h3>
+                    <small>{{publication.entreprise}}, {{publication.datecreation}}</small>
+                  </div>
+                </div>
+              </div>
+              <div class="text">
+                <p>{{publication.descriptionPublication}}</p>
+              </div>
+              <div class="photo">
+                <img src="/assets/images/messi.jpg" alt="">
+              </div>
+              <div class="action-button">
+                <div>
+                  <button class="btn btn-primary" (click)="openAddPostulation(publication.idPublication)">Postuler</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+        
+        
+
+      </div>
+
+      <app-sidebarRight></app-sidebarRight>
+  </div>
+  </div>
+</div>

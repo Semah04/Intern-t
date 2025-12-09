@@ -1,0 +1,14 @@
+.hover-image:hover {
+    opacity: 0.8; /* reduce opacity on hover */
+    cursor: pointer; /* change cursor to pointer on hover */
+  }
+  .hover-image {
+    margin-left: 20px;
+    width: 30px;
+    height: 30px;
+  }
+  .selected-reaction {
+    background-color: #4CAF50; /* Green background */
+    color: white; /* White text */
+  }
+  

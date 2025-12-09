@@ -1,0 +1,98 @@
+<div class="flex h-screen">
+  <!-- Left part for the home section -->
+  <div class="w-1/3 bg-gradient-to-r from-red-200 to-red-500 flex justify-center items-center">
+    <div class="text-center text-white">
+      <img src="/assets/images/logo.png" alt="InternIT" width="300" height="300">
+      <h1 class="text-4xl font-bold mb-8">Welcome To InternIt</h1>
+      <p class="text-lg mb-8">Sign up to create an account.</p>
+      <p class="text-sm">Already have an account? <a routerLink="/login" class="hover:underline">Log in</a></p>
+    </div>
+  </div>
+  <!-- Right part for the sign up form -->
+  <div class="w-2/3 flex justify-center items-center">
+    <div class="p-12 bg-gradient-to-r from-red-500 to-red-900 rounded-md shadow-lg">
+      <h2 class="text-2xl font-bold text-center mb-8 text-white">Sign Up</h2>
+      <form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="nom" class="block mb-2 text-sm font-medium text-white">Last Name</label>
+            <input type="text" id="nom" class="bg-gray-200 border border-gray-300 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Your last name" formControlName="nom">
+            <div *ngIf="nom.invalid && (nom.dirty || nom.touched)" class="text-white-500 text-sm mt-1">
+              <div *ngIf="nom.errors?.['required']">Last name is required.</div>
+              <div *ngIf="nom.errors?.['minlength']">Last name must be great than 2 characters </div>
+            </div>
+          </div>
+          <div>
+            <label for="prenom" class="block mb-2 text-sm font-medium text-white">First Name</label>
+            <input type="text" id="prenom" class="bg-gray-200 border border-gray-300 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Your first name" formControlName="prenom">
+            <div *ngIf="prenom.invalid && (prenom.dirty || prenom.touched)" class="text-white-500 text-sm mt-1">
+              <div *ngIf="prenom.errors?.['required']">First name is required.</div>
+              <div *ngIf="prenom.errors?.['minlength']">First name must be great than 2 characters </div>
+              
+            </div>
+          </div>
+          <div>
+            <label for="email" class="block mb-2 text-sm font-medium text-white">Email Address</label>
+            <input type="email" id="email" class="bg-gray-200 border border-gray-300 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Your email address" formControlName="email">
+            <div *ngIf="email.invalid && (email.dirty || email.touched)" class="text-black text-sm mt-1">
+              <div *ngIf="email.errors?.['required']">Email address is required.</div>
+              <div *ngIf="email.errors?.['email']">Invalid email address.</div>
+            </div>
+          </div>
+          <div>
+            <label for="identifiant" class="block mb-2 text-sm font-medium text-white">Identifiant</label>
+            <input type="text" id="identifiant" class="bg-gray-200 border border-gray-300 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Your identifier" formControlName="identifiant">
+            <div *ngIf="identifiant.invalid && (identifiant.dirty || identifiant.touched)"  class="text-black text-sm mt-1">
+              <div *ngIf="identifiant.errors?.['required']">Identifier is required.</div>
+              <div *ngIf="identifiant.errors?.['minlength']">identifiant must be great than 5 characters </div>
+            </div>
+          </div>
+          <div>
+            <label for="cin" class="block mb-2 text-sm font-medium text-white">CIN</label>
+            <input type="cin" id="cin" class="bg-gray-200 border border-gray-300 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Your CIN" formControlName="cin">
+            <div *ngIf="cin.invalid && (cin.dirty || cin.touched)" class="text-black text-sm mt-1">
+              <div *ngIf="cin.errors!['required']">CIN is required</div>
+              <div *ngIf="cin.errors!['pattern']">CIN must be a valid number</div>
+              <div *ngIf="cin.errors?.['minlength'] || cin.errors?.['maxlength']">CIN must be 8 characters long</div>
+            </div>
+          </div>
+          <div>
+            <label for="tel" class="block mb-2 text-sm font-medium text-white">Telephone</label>
+            <input type="tel" id="tel" class="bg-gray-200 border border-gray-300 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Your phone number" formControlName="tel">
+            <div *ngIf="tel.invalid && (tel.dirty || tel.touched)"  class="text-black text-sm mt-1">
+              <div *ngIf="tel.errors!['required']">phone number is required</div>
+              <div *ngIf="tel.errors!['pattern']">phone number must be a valid number</div>
+              <div *ngIf="tel.errors?.['minlength'] || tel.errors?.['maxlength']">phone number must be 8 characters long</div>
+            </div>
+          </div>
+          <div>
+            <label for="password" class="block mb-2 text-sm font-medium text-white">Password</label>
+            <input type="password" id="password" class="bg-gray-200 border border-gray-300 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="Your password" formControlName="password">
+            <div *ngIf="password.invalid && (password.dirty || password.touched)"  class="text-black text-sm mt-1">
+              <div *ngIf="password.errors?.['required']">Password is required.</div>
+              <div *ngIf="password.errors?.['pattern']">Password must contain at least 8 characters, including one uppercase letter, one lowercase letter, and one number.</div>
+            </div>
+          </div>
+          <div>
+            <label for="dateNaissance" class="block mb-2 text-sm font-medium text-white">Date of Birth</label>
+            <input type="date" id="dateNaissance" class="bg-gray-200 border border-gray-300 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" formControlName="dateNaissance">
+            <div *ngIf="dateNaissance.invalid && (dateNaissance.dirty || dateNaissance.touched)"  class="text-black text-sm mt-1">
+              <div *ngIf="dateNaissance.errors?.['required']">Date of birth is required.</div>
+            </div>
+          </div>
+          <div>
+            <label for="role" class="block mb-2 text-sm font-medium text-white">Role</label>
+            <select id="role" class="bg-gray-200 border border-gray-300 text-black text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" formControlName="role">
+              <option value="EncadrantEntreprise">EncadrantEntreprise</option>
+              <option value="RhEntreprise">RhEntreprise</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" [disabled]="registerForm.invalid" class="w-full text-white bg-gray-600 hover:bg-gray-700 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 mt-4">Sign Up</button>
+      </form>
+      <!-- Afficher un message de confirmation -->
+      <p *ngIf="registrationMessage" class="text-center text-white mt-4">{{ registrationMessage }}</p>
+      <p class="mt-6 text-center text-white">Already have an account? <a routerLink="/login" class="text-yellow-50 hover:underline">Log in</a></p>
+    </div>
+  </div>
+</div>
